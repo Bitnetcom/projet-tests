@@ -4,30 +4,22 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      firefox:
-        description: "Lancer aussi les tests Firefox (optionnel)"
-        type: boolean
-        default: false
 
 jobs:
   web:
+    name: web (${{ matrix.project }}, ${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        project: [chrome, firefox, safari]
         include:
-          - name: chrome-linux
-            os: ubuntu-latest
+          - project: chrome
             browser: chromium
-            projects: "--project=chrome"
-          - name: chrome-windows
-            os: windows-latest
-            browser: chromium
-            projects: "--project=chrome"
-          - name: safari-macos
-            os: macos-latest
+          - project: firefox
+            browser: firefox
+          - project: safari
             browser: webkit
-            projects: "--project=safari --project=mobile --project=tablet"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -37,39 +29,21 @@ jobs:
       - run: npm install
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Tests web et intégration
-        run: npx playwright test ${{ matrix.projects }}
+        run: npx playwright test --project=${{ matrix.project }}
         env:
           CI: "true"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rapport-web-${{ matrix.name }}
-          path: playwright-report
-
-  firefox:
-    if: github.event_name == 'workflow_dispatch' && inputs.firefox
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npx playwright install --with-deps firefox
-      - run: npm run test:firefox
-        env:
-          CI: "true"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: rapport-firefox
+          name: rapport-web-${{ matrix.project }}-${{ matrix.os }}
           path: playwright-report
 
   desktop:
+    name: desktop (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

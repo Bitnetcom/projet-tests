@@ -5,10 +5,9 @@
     npx playwright install
 
 ## Lancer les tests
-    npm test                 # tout sauf Firefox : Chrome, Safari, mobile, tablette, desktop
-    npm run test:web         # widget + intégration : Chrome, Safari (WebKit), mobile, tablette
-    npm run test:chrome      # Chrome seul (le plus rapide)
-    npm run test:firefox     # Firefox, optionnel
+    npm test                 # Chrome, Firefox, Safari (WebKit) + appli desktop
+    npm run test:web         # widget + intégration sur les 3 navigateurs
+    npm run test:chrome      # un seul navigateur (aussi test:firefox, test:safari)
     npm run test:desktop     # appli Electron sur l'OS courant
     npm run report           # ouvre le rapport HTML
 

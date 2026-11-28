@@ -16,13 +16,11 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
   },
   // Un « projet » par ligne de la matrice de compatibilité.
-  // Priorité : Chrome et Safari. Firefox est optionnel : npm run test:firefox
+  // Périmètre : navigateurs desktop (Chrome, Firefox, Safari/WebKit) + appli desktop.
   projects: [
     { name: 'chrome',  use: { ...devices['Desktop Chrome'] },  testIgnore: /desktop/ },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: /desktop/ },
     { name: 'safari',  use: { ...devices['Desktop Safari'] },  testIgnore: /desktop/ },
-    { name: 'mobile',  use: { ...devices['iPhone 13'] },       testIgnore: /desktop/ },
-    { name: 'tablet',  use: { ...devices['iPad (gen 7)'] },    testIgnore: /desktop/ },
     // Appli desktop (Electron) : tourne sur l'OS courant (Windows, macOS ou Linux)
     { name: 'desktop', testMatch: /desktop\.spec/ },
   ],
