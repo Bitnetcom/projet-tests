@@ -15,7 +15,8 @@ export default defineConfig({
     url: 'http://localhost:4000/widget/index.html',
     reuseExistingServer: !process.env.CI,
   },
-  // Un « projet » par ligne de la matrice de compatibilité
+  // Un « projet » par ligne de la matrice de compatibilité.
+  // Priorité : Chrome et Safari. Firefox est optionnel : npm run test:firefox
   projects: [
     { name: 'chrome',  use: { ...devices['Desktop Chrome'] },  testIgnore: /desktop/ },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: /desktop/ },

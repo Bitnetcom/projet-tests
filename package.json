@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "serve": "node server.js",
-    "test": "playwright test",
-    "test:web": "playwright test --project=chrome --project=firefox --project=safari --project=mobile --project=tablet",
+    "test": "playwright test --project=chrome --project=safari --project=mobile --project=tablet --project=desktop",
+    "test:web": "playwright test --project=chrome --project=safari --project=mobile --project=tablet",
     "test:desktop": "playwright test --project=desktop",
     "report": "playwright show-report",
-    "app": "electron desktop/main.cjs"
+    "app": "electron desktop/main.cjs",
+    "test:chrome": "playwright test --project=chrome",
+    "test:safari": "playwright test --project=safari --project=mobile --project=tablet",
+    "test:firefox": "playwright test --project=firefox"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0",
