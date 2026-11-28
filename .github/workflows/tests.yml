@@ -1,0 +1,41 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:web
+        env: { CI: 'true' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: rapport-web, path: playwright-report }
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - name: Tests desktop (Linux, écran virtuel)
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npm run test:desktop
+        env: { CI: 'true' }
+      - name: Tests desktop (Windows / macOS)
+        if: runner.os != 'Linux'
+        run: npm run test:desktop
+        env: { CI: 'true' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: rapport-desktop-${{ matrix.os }}, path: playwright-report }

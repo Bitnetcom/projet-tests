@@ -1,0 +1,18 @@
+{
+  "name": "projet-tests-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node server.js",
+    "test": "playwright test",
+    "test:web": "playwright test --project=chrome --project=firefox --project=safari --project=mobile --project=tablet",
+    "test:desktop": "playwright test --project=desktop",
+    "report": "playwright show-report",
+    "app": "electron desktop/main.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "electron": "^33.0.0"
+  }
+}
